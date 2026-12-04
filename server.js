@@ -32,8 +32,8 @@ function wsEncode(data) {
   const len = data.length;
   let head;
   if (len < 126) { head = Buffer.from([0x82, len]); }
-  else if (len < 65536) { head = Buffer.alloc(3); head[0] = 0x82; head[1] = 126; head.writeUInt16BE(len, 2); }
-  else { head = Buffer.alloc(9); head[0] = 0x82; head[1] = 127; head.writeBigUInt64BE(BigInt(len), 2); }
+  else if (len < 65536) { head = Buffer.alloc(4); head[0] = 0x82; head[1] = 126; head.writeUInt16BE(len, 2); }
+  else { head = Buffer.alloc(10); head[0] = 0x82; head[1] = 127; head.writeBigUInt64BE(BigInt(len), 2); }
   return Buffer.concat([head, data]);
 }
 // Incremental frame parser; cb(payloadBuffer) per complete message (binary/text reassembled).
